@@ -1,11 +1,10 @@
 name: Agent CI
-
 on:
   push: { branches: [ "main" ] }
   pull_request: { branches: [ "main" ] }
 
 jobs:
-  build:
+  build-test:
     runs-on: ubuntu-latest
     defaults:
       run:
@@ -25,11 +24,15 @@ jobs:
             agent/target
           key: ${{ runner.os }}-cargo-${{ hashFiles('agent/**/Cargo.toml') }}
           restore-keys: ${{ runner.os }}-cargo-
-      - name: Build host (native)
-        run: cargo build -p wasm_host --verbose
+      - name: Build (workspace)
+        run: cargo build --workspace --verbose
       - name: Build plugin (WASM)
         run: cargo build -p agent_plugin --release --target wasm32-unknown-unknown --verbose
-      - name: Copy wasm to host (match README)
+      - name: Copy wasm to host
         run: |
           mkdir -p host/src
           cp target/wasm32-unknown-unknown/release/agent_plugin.wasm host/src/agent_template.wasm
+      - name: Run tests
+        run: cargo test --workspace -- --nocapture
+      - name: Smoke run host
+        run: cargo run -p wasm_host --quiet
