@@ -4,7 +4,8 @@ version = "0.1.0"
 edition = "2021"
 
 [lib]
-crate-type = ["cdylib"]
+# rlib agar bisa ditest secara native juga
+crate-type = ["cdylib", "rlib"]
 
 [dependencies]
 anyhow = "1"
