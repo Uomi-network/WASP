@@ -1,0 +1,3 @@
+[workspace]
+members = ["agent/host", "agent/plugin"]
+resolver = "2"
