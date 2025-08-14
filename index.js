@@ -61,8 +61,8 @@ async function main() {
       message: 'What is your project name?',
       default: 'my-uomi-agent',
       validate: input => {
-        if (/^[a-zA-Z0-9-_]+$/.test(input)) return true;
-        return 'Project name may only include letters, numbers, underscores and hashes';
+      if (/^[a-zA-Z0-9_-]+$/.test(input)) return true; 
+      return 'Project name may only include letters, numbers, underscores and dashes';
       }
     },
     {
